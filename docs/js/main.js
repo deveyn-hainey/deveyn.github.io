@@ -187,9 +187,8 @@ function wireChrome() {
     btn.addEventListener('click', () => setMode(btn.dataset.mode));
   });
 
-  // Clicking "Deveyn Hainey" opens the photo-filled Personal Profile window
+  // Clicking "Deveyn Hainey" opens the photo-filled Personal Profile preview right over the current page
   document.getElementById('brandBtn').addEventListener('click', () => {
-    if (isStudyOpen()) closeCaseStudy(true);
     openDrawer('profile');
   });
 

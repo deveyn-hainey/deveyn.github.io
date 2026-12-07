@@ -153,7 +153,8 @@ export function closeDrawers() {
   els.drawerBackdrop.classList.remove('open');
   if (engines.drawerSkillsOrbit) engines.drawerSkillsOrbit.stop();
   state.openDrawerId = null;
-  if (state.currentMode === 'fidget' && !isStudyOpen()) setActiveNav(null);
+  if (isStudyOpen()) setActiveNav(state.activeStudyId || state.activePageId);
+  else if (state.currentMode === 'fidget') setActiveNav(null);
 }
 
 export function scrollCarouselTo(id) {
@@ -178,11 +179,13 @@ export function updateCarouselActiveNav() {
 }
 
 /**
- * Top-nav rule: windows in Fidget mode, tab scrolling in Carousel mode,
- * never a full page.
+ * Top-nav rule: always open the preview window over the current page (or
+ * scroll to the tab in Carousel mode when on the stage), never jump directly
+ * to a full page.
  */
 export function navigateTo(target) {
   if (isStudyOpen()) {
+    if (DRAWERS[target]) { openDrawer(target); return; }
     if (isCaseStudyId(target)) { openCaseStudy(target, true); return; }
     closeCaseStudy(true);
   }
