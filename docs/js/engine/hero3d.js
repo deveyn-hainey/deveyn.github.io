@@ -100,9 +100,10 @@ export class Hero3DStage {
     const chosen = sets[studyId] || SPHERE_SPECS.slice(0, 3);
     const W = heroEl.clientWidth || 720;
     const H = heroEl.clientHeight || 340;
+    const sizeScale = W < 480 ? 0.72 : 1;
 
     chosen.forEach((spec, i) => {
-      const d = Math.round(64 + (i % 2) * 14);
+      const d = Math.round((64 + (i % 2) * 14) * sizeScale);
       const r = d / 2;
       const el = document.createElement('div');
       el.className = 'hero-friend';

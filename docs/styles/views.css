@@ -577,7 +577,7 @@
 
 .fidget-banner {
   position: absolute;
-  top: 66px;
+  top: calc(var(--nav-h) + 10px);
   left: 28px;
   right: 28px;
   display: flex;
@@ -696,9 +696,10 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 60vh;
-  max-height: 520px;
-  min-height: 320px;
+  height: 58vh;
+  height: 58dvh;
+  max-height: 500px;
+  min-height: 230px;
   z-index: 10;
   pointer-events: none;
 }
@@ -708,12 +709,13 @@
   align-items: flex-end;
   gap: 8px;
   height: 100%;
-  padding: 20px 14px 0;
+  padding: 16px 14px 0;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
   scrollbar-width: none;
   pointer-events: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .fidget-tiles::-webkit-scrollbar { display: none; }
@@ -721,6 +723,7 @@
 .fidget-tile {
   position: relative;
   flex: 0 0 clamp(275px, 23.2vw, 330px);
+  max-height: calc(100% - 12px);
   pointer-events: auto;
   border-radius: 38px 38px 0 0;
   overflow: hidden;
@@ -732,20 +735,20 @@
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
 }
 
-.fidget-tile[data-project="agent-office"] { height: 44vh; min-height: 290px; max-height: 405px; }
-.fidget-tile[data-project="coach-rules"]  { height: 53vh; min-height: 345px; max-height: 475px; }
-.fidget-tile[data-project="quizlet-ai"]   { height: 46vh; min-height: 305px; max-height: 420px; }
-.fidget-tile[data-project="fieldwork"]    { height: 328px; min-height: 312px; max-height: 342px; }
-.fidget-tile[data-fidget-extra="money"]   { height: 338px; min-height: 320px; max-height: 352px; }
-.fidget-tile[data-fidget-extra="signal"]  { height: 320px; min-height: 306px; max-height: 334px; }
+.fidget-tile[data-project="agent-office"] { height: clamp(232px, 43dvh, 395px); }
+.fidget-tile[data-project="coach-rules"]  { height: clamp(256px, 50dvh, 455px); }
+.fidget-tile[data-project="quizlet-ai"]   { height: clamp(238px, 45dvh, 410px); }
+.fidget-tile[data-project="fieldwork"]    { height: clamp(248px, 46dvh, 342px); }
+.fidget-tile[data-fidget-extra="money"]   { height: clamp(254px, 48dvh, 352px); }
+.fidget-tile[data-fidget-extra="signal"]  { height: clamp(244px, 45dvh, 334px); }
 
 /* Compact distinct end-cap launcher card ("Explore all 22 projects ->") */
 .fidget-tile.fidget-tile-all {
   flex: 0 0 214px;
-  height: 176px;
+  height: clamp(148px, 26dvh, 176px);
   min-height: 0;
-  max-height: none;
-  margin: 0 18px 28px 10px;
+  max-height: calc(100% - 28px);
+  margin: 0 18px max(22px, calc(14px + env(safe-area-inset-bottom))) 10px;
   border-radius: 30px;
   border: none;
   background: transparent;
@@ -942,7 +945,7 @@
   position: absolute;
   left: 16px;
   right: 16px;
-  bottom: 14px;
+  bottom: max(12px, calc(8px + env(safe-area-inset-bottom)));
   z-index: 8;
   display: flex;
   align-items: center;
@@ -1091,6 +1094,7 @@
 .about-avatar {
   width: 46px;
   height: 46px;
+  flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
   object-position: center 18%;

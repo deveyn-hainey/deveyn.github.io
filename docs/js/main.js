@@ -26,7 +26,7 @@ import {
   goBack,
   isStudyOpen,
   syncPlaygroundObstacles
-} from './router.js?v=49';
+} from './router.js?v=51';
 
 const carouselTrackEl = document.getElementById('carouselTrack');
 const fidgetTilesEl = document.getElementById('fidgetTiles');

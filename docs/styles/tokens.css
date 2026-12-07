@@ -100,6 +100,8 @@ html, body {
 
 body.mode-stage {
   overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
 }
 
 body.mode-study {

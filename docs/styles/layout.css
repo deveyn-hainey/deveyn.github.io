@@ -197,8 +197,9 @@ body.view-carousel .nav-carousel-only { display: inline-flex; }
 /* Stage Shell */
 .stage-shell {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   z-index: 1;
 }
 
@@ -228,7 +229,7 @@ body.view-carousel .nav-carousel-only { display: inline-flex; }
   display: flex;
   align-items: stretch;
   gap: 24px;
-  padding: 14px 28px 26px;
+  padding: 14px 28px max(24px, calc(16px + env(safe-area-inset-bottom)));
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
@@ -357,8 +358,8 @@ body.view-carousel .nav-carousel-only { display: inline-flex; }
 
 .drawer {
   position: fixed;
-  top: 66px;
-  bottom: 20px;
+  top: calc(var(--nav-h) + 10px);
+  bottom: max(18px, env(safe-area-inset-bottom));
   z-index: 70;
   border-radius: var(--radius-tab);
   box-shadow: var(--shadow-float);

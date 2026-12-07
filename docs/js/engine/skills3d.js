@@ -317,7 +317,7 @@ export class SkillsOrbitStage {
     const sinY = Math.sin(this.rotY);
     const cosX = Math.cos(this.rotX);
     const sinX = Math.sin(this.rotX);
-    const halfNode = W <= 720 ? 42 : 48;
+    const halfNode = W <= 480 ? 36 : W <= 720 ? 42 : 48;
     const spinSpeed = Math.hypot(this.velX, this.velY);
     const fastSpin = spinSpeed > 0.018;
 

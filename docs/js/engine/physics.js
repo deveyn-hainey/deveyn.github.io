@@ -23,6 +23,9 @@ export class PhysicsPlayground {
     this.initBodies();
     this.measureObstacles();
     window.addEventListener('resize', () => this.onResize());
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => this.onResize());
+    }
     window.addEventListener('pointermove', e => this.onPointerMove(e));
     window.addEventListener('pointerup', e => this.onPointerUp(e));
     window.addEventListener('pointercancel', e => this.onPointerUp(e));
@@ -30,9 +33,10 @@ export class PhysicsPlayground {
 
   getScale() {
     const w = window.innerWidth;
-    if (w < 640) return 0.5;
-    if (w < 1024) return 0.72;
-    return Math.min(1.06, Math.max(0.84, w / 1280));
+    const h = window.innerHeight;
+    const byW = w < 640 ? 0.45 : w < 1024 ? 0.68 : Math.min(1.04, Math.max(0.82, w / 1280));
+    const byH = Math.min(1.0, Math.max(0.54, (h - 150) / 680));
+    return Math.min(byW, byH);
   }
 
   initBodies() {
