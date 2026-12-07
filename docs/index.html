@@ -3,872 +3,187 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Deveyn Hainey: AI, Data &amp; Product Enthusiast building things that matter at the intersection of engineering and impact.">
-  <meta name="theme-color" content="#2D6A4F">
-  <title>Deveyn Hainey</title>
+  <meta name="description" content="Deveyn Hainey: AI, Data &amp; Product Engineer building production ML systems, interactive tools, and human-centered data products.">
+  <meta name="theme-color" content="#fafafa">
+  <title>Deveyn Hainey | AI &amp; Product Engineer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='34%25' cy='28%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23f0abfc'/%3E%3Cstop offset='100%25' stop-color='%236d28d9'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cellipse cx='24' cy='29' rx='2.6' ry='3.8' fill='%2318181b'/%3E%3Cellipse cx='40' cy='29' rx='2.6' ry='3.8' fill='%2318181b'/%3E%3Cpath d='M26 37 Q32 43 38 37' stroke='%2318181b' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=47">
 </head>
-<body>
+<body class="mode-stage view-fidget">
 
-  <canvas id="fireflies"></canvas>
+  <!-- Architectural graph-paper grid -->
+  <div class="grid-bg" aria-hidden="true"></div>
 
-  <!-- ── NAVBAR ──────────────────────────────────────────── -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-inner">
-      <button class="nav-brand" data-nav="home">
-        <svg class="brand-leaf" viewBox="0 0 20 24" fill="none">
-          <path d="M10 2C5 2 2 7 2 12C2 17 5 22 10 22C10 22 10 13 17 9C17 9 15 2 10 2Z" fill="currentColor"/>
-          <line x1="10" y1="22" x2="10" y2="14" stroke="#F8F5F0" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- ── TOP NAVIGATION ─────────────────────────────────────────── -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <div class="brand-wrap">
+        <button class="brand-btn" id="brandBtn" aria-label="Open Deveyn Hainey's Profile">
+          <img src="assets/photo-grad.jpg" alt="" class="brand-mini-avatar">
+          <span>Deveyn Hainey</span>
+        </button>
+        <div class="brand-note" id="brandNote" role="tooltip"></div>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button class="nav-item" data-nav="about">About</button>
+        <button class="nav-item nav-carousel-only" data-nav="quizlet-ai">Quizlet AI</button>
+        <button class="nav-item nav-carousel-only" data-nav="coach-rules">Coach Rules</button>
+        <button class="nav-item nav-carousel-only" data-nav="agent-office">Agent Office</button>
+        <button class="nav-item nav-carousel-only" data-nav="fieldwork">Fieldwork</button>
+        <button class="nav-item" data-nav="projects">Projects</button>
+        <button class="nav-item" data-nav="skills">Skills</button>
+        <button class="nav-item" data-nav="resume">Resume</button>
+        <button class="nav-item" data-nav="archive">Archive</button>
+        <button class="nav-item" data-nav="contact">Contact</button>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <button class="icon-pill-btn theme-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4.5"></circle>
+          <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
         </svg>
-        <span>Deveyn Hainey</span>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
       </button>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-menu" id="navMenu">
-        <li><button class="nav-link active" data-nav="home">Home</button></li>
-        <li><button class="nav-link" data-nav="projects">Projects</button></li>
-        <li><button class="nav-link" data-nav="about">About</button></li>
-        <li><button class="nav-link" data-nav="resume">Resume</button></li>
-        <li><button class="nav-link" data-nav="contact">Contact</button></li>
-      </ul>
-    </div>
-  </nav>
 
-  <!-- ══════════════════════════════════════════════════════
-       HOME
-  ══════════════════════════════════════════════════════ -->
-  <section id="home" class="page-section active">
-
-    <!-- Forest scene -->
-    <div class="forest-bg" aria-hidden="true">
-      <svg class="trees trees-left" viewBox="0 0 420 400" fill="none" preserveAspectRatio="xMinYMax meet">
-        <g fill="#2D6A4F">
-          <polygon points="62,18 30,108 94,108" opacity="0.09"/>
-          <polygon points="62,70 20,165 104,165" opacity="0.09"/>
-          <polygon points="62,118 8,245 116,245" opacity="0.09"/>
-          <rect x="56" y="241" width="12" height="50" opacity="0.09"/>
-          <polygon points="158,55 132,128 184,128" opacity="0.07"/>
-          <polygon points="158,92 122,178 194,178" opacity="0.07"/>
-          <polygon points="158,132 108,238 208,238" opacity="0.07"/>
-          <rect x="152" y="234" width="12" height="42" opacity="0.07"/>
-          <polygon points="248,102 226,160 270,160" opacity="0.055"/>
-          <polygon points="248,132 218,204 278,204" opacity="0.055"/>
-          <rect x="243" y="200" width="10" height="34" opacity="0.055"/>
-          <!-- Bunny -->
-          <circle cx="144" cy="302" r="8" opacity="0.065"/>
-          <ellipse cx="170" cy="296" rx="24" ry="17" opacity="0.075"/>
-          <circle cx="193" cy="281" r="13" opacity="0.075"/>
-          <ellipse cx="187" cy="261" rx="5" ry="13" transform="rotate(-10,187,261)" opacity="0.065"/>
-          <ellipse cx="197" cy="259" rx="5" ry="13" transform="rotate(10,197,259)" opacity="0.075"/>
-          <!-- Mushroom -->
-          <rect x="96" y="310" width="14" height="22" rx="4" opacity="0.06"/>
-          <path d="M80,314 Q103,286 126,314 Z" opacity="0.06"/>
-        </g>
-      </svg>
-      <svg class="trees trees-right" viewBox="0 0 420 400" fill="none" preserveAspectRatio="xMaxYMax meet">
-        <g fill="#2D6A4F">
-          <polygon points="358,18 326,108 390,108" opacity="0.08"/>
-          <polygon points="358,70 316,165 400,165" opacity="0.08"/>
-          <polygon points="358,118 304,245 412,245" opacity="0.08"/>
-          <rect x="352" y="241" width="12" height="50" opacity="0.08"/>
-          <polygon points="260,55 234,128 286,128" opacity="0.065"/>
-          <polygon points="260,92 224,178 296,178" opacity="0.065"/>
-          <polygon points="260,132 210,238 310,238" opacity="0.065"/>
-          <rect x="254" y="234" width="12" height="42" opacity="0.065"/>
-          <polygon points="172,90 150,155 194,155" opacity="0.05"/>
-          <polygon points="172,120 142,198 202,198" opacity="0.05"/>
-          <rect x="167" y="194" width="10" height="34" opacity="0.05"/>
-          <!-- Deer -->
-          <rect x="200" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <rect x="210" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <rect x="236" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <rect x="246" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <ellipse cx="228" cy="300" rx="32" ry="17" opacity="0.075"/>
-          <ellipse cx="250" cy="284" rx="8" ry="13" transform="rotate(-20,250,284)" opacity="0.07"/>
-          <ellipse cx="258" cy="270" rx="12" ry="10" opacity="0.075"/>
-          <ellipse cx="248" cy="261" rx="6" ry="9" transform="rotate(20,248,261)" opacity="0.065"/>
-          <line x1="256" y1="261" x2="246" y2="246" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round" opacity="0.065"/>
-          <line x1="246" y1="246" x2="238" y2="238" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-          <line x1="246" y1="246" x2="250" y2="237" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-          <line x1="262" y1="261" x2="271" y2="246" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round" opacity="0.065"/>
-          <line x1="271" y1="246" x2="265" y2="238" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-          <line x1="271" y1="246" x2="277" y2="238" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="hero">
-      <div class="hero-text">
-        <div class="hero-eyebrow">
-          <span class="eyebrow-dot"></span>
-          AI, Data &amp; Product Enthusiast
-        </div>
-        <h1 class="hero-title">
-          Hi, I'm<br>
-          <span class="title-accent">Deveyn</span>
-        </h1>
-        <p class="hero-bio">
-          I'm currently an AI engineer, and what I love most is sitting at the
-          intersection of product, data, and engineering. I'm always looking for
-          the fastest path to meaningful impact: building production AI systems,
-          optimizing them for performance and cost, measuring what actually works
-          through evaluation frameworks, and connecting the technical work to real
-          product and business outcomes.
-        </p>
-        <div class="hero-cta">
-          <button class="btn btn-primary" data-nav="projects">
-            See My Work
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
-          </button>
-          <a href="https://drive.google.com/file/d/1IuWEKcTT-8KJ2VXFDJ4lZQZTuBIoD7Cp/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ghost">
-            Resume
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v10M5 9l5 5 5-5"/><path d="M3 16h14"/></svg>
-          </a>
-        </div>
-        <div class="hero-pills">
-          <span>AI</span><span>Engineering</span><span>Product</span><span>Data</span>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="profile-wrap">
-          <div class="profile-ring ring-outer"></div>
-          <div class="profile-ring ring-inner"></div>
-          <img src="travelme.png" alt="Deveyn Hainey" class="profile-img"
-               onerror="this.src='me.png'; this.onerror=null;">
-        </div>
-        <div class="stat-float stat-a">
-          <span class="stat-num">Data</span>
-          <span class="stat-lbl">Driven</span>
-        </div>
-        <div class="stat-float stat-b">
-          <span class="stat-num">Human</span>
-          <span class="stat-lbl">Centered</span>
-        </div>
+      <div class="mode-switch" id="modeSwitch" role="group" aria-label="View mode">
+        <button class="mode-btn active" data-mode="fidget" aria-pressed="true" title="Fidget main page">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <circle cx="6.2" cy="6.8" r="3.1"></circle>
+            <circle cx="13.8" cy="7.5" r="2.7"></circle>
+            <circle cx="10.2" cy="13.8" r="3.2"></circle>
+          </svg>
+          <span class="mode-label">Fidget mode</span>
+        </button>
+        <button class="mode-btn" data-mode="carousel" aria-pressed="false" title="Carousel big tabs">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <rect x="2" y="4.5" width="3.2" height="11" rx="1.4" opacity="0.55"></rect>
+            <rect x="6.8" y="3.5" width="6.4" height="13" rx="1.8"></rect>
+            <rect x="14.8" y="4.5" width="3.2" height="11" rx="1.4" opacity="0.55"></rect>
+          </svg>
+          <span class="mode-label">Carousel</span>
+        </button>
       </div>
     </div>
+  </header>
 
-    <div class="scroll-hint">
-      <span>Scroll to explore</span>
-      <div class="scroll-track"><div class="scroll-thumb"></div></div>
+  <!-- ── MAIN STAGE SHELL ───────────────────────────────────────── -->
+  <main class="stage-shell" id="stageShell">
+
+    <!-- 1. BIG SCROLLABLE TABS CAROUSEL -->
+    <section class="carousel-stage" id="carouselStage" aria-label="Scrollable portfolio big tabs">
+      <button class="carousel-arrow carousel-prev" id="carouselPrev" type="button" aria-label="Scroll left">&larr;</button>
+      <div class="carousel-track" id="carouselTrack"></div>
+      <button class="carousel-arrow carousel-next" id="carouselNext" type="button" aria-label="Scroll right">&rarr;</button>
+    </section>
+
+    <!-- 2. MAIN FIDGET MODE PLAYGROUND (DEFAULT HOME PAGE) -->
+    <section class="fidget-stage" id="fidgetStage" aria-label="Interactive physics stage">
+      <div class="fidget-banner">
+        <div class="fidget-banner-left">
+          <span class="fidget-section-pill"><span class="fidget-hint-dot"></span>Highlighted Projects</span>
+          <span class="fidget-sub-hint" id="fidgetHint">toss the friends · scroll right for more</span>
+        </div>
+        <div class="fidget-banner-right">
+          <button class="fidget-more-btn" id="fidgetSeeAllBtn" type="button">All 22 projects &rarr;</button>
+          <button class="fidget-scroll-btn" id="fidgetScrollLeft" type="button" aria-label="Scroll highlighted projects left">&larr;</button>
+          <button class="fidget-scroll-btn" id="fidgetScrollRight" type="button" aria-label="Scroll highlighted projects right">&rarr;</button>
+        </div>
+      </div>
+      <div class="physics-layer" id="physicsLayer" aria-hidden="true"></div>
+      <div class="fidget-tiles-wrap">
+        <div class="fidget-tiles" id="fidgetTiles"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FIDGET MODE SLIDE-IN DRAWERS ───────────────────────────── -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <aside class="drawer drawer-center drawer-profile" id="profileDrawer" role="dialog" aria-label="Deveyn Hainey Profile" aria-hidden="true">
+    <button class="drawer-expand-btn" data-open-page="about" type="button" aria-label="Expand to full About page">
+      <span>Full page</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    </button>
+    <button class="drawer-close drawer-close-about" data-close-drawer aria-label="Close profile">&times;</button>
+    <div id="profileDrawerBody" style="height:100%;"></div>
+  </aside>
+
+  <aside class="drawer drawer-left" id="aboutDrawer" role="dialog" aria-label="About Deveyn Hainey" aria-hidden="true">
+    <button class="drawer-expand-btn drawer-expand-light" data-open-page="about" type="button" aria-label="Expand to full About page">
+      <span>Full page</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    </button>
+    <button class="drawer-close drawer-close-light" data-close-drawer aria-label="Close about">&times;</button>
+    <div id="aboutDrawerBody" style="height:100%;"></div>
+  </aside>
+
+  <aside class="drawer drawer-center drawer-projects-wide" id="projectsDrawer" role="dialog" aria-label="All Projects Summary" aria-hidden="true">
+    <button class="drawer-expand-btn drawer-expand-light" data-open-page="projects" type="button" aria-label="Expand to full Projects page">
+      <span>Full page</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    </button>
+    <button class="drawer-close drawer-close-light" data-close-drawer aria-label="Close projects">&times;</button>
+    <div id="projectsDrawerBody" style="height:100%;"></div>
+  </aside>
+
+  <aside class="drawer drawer-center drawer-skills" id="skillsDrawer" role="dialog" aria-label="Deveyn Hainey Skills Orbit" aria-hidden="true">
+    <button class="drawer-expand-btn drawer-expand-light" data-open-page="skills" type="button" aria-label="Expand to full Skills page">
+      <span>Full page</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    </button>
+    <button class="drawer-close drawer-close-light" data-close-drawer aria-label="Close skills">&times;</button>
+    <div id="skillsDrawerBody" style="height:100%;"></div>
+  </aside>
+
+  <aside class="drawer drawer-center drawer-resume" id="resumeDrawer" role="dialog" aria-label="Deveyn Hainey Resume" aria-hidden="true">
+    <button class="drawer-expand-btn drawer-expand-light" data-open-page="resume" type="button" aria-label="Expand to full Resume page">
+      <span>Full page</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    </button>
+    <button class="drawer-close drawer-close-light" data-close-drawer aria-label="Close resume">&times;</button>
+    <div id="resumeDrawerBody" style="height:100%;"></div>
+  </aside>
+
+  <aside class="drawer drawer-center drawer-archive" id="archiveDrawer" role="dialog" aria-label="Portfolio Evolution Archive" aria-hidden="true">
+    <button class="drawer-expand-btn drawer-expand-light" data-open-page="archive" type="button" aria-label="Expand to full Archive page">
+      <span>Full page</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    </button>
+    <button class="drawer-close drawer-close-light" data-close-drawer aria-label="Close archive">&times;</button>
+    <div id="archiveDrawerBody" style="height:100%;"></div>
+  </aside>
+
+  <aside class="drawer drawer-right" id="contactDrawer" role="dialog" aria-label="Contact Deveyn Hainey" aria-hidden="true">
+    <button class="drawer-expand-btn drawer-expand-light" data-open-page="contact" type="button" aria-label="Expand to full Contact page">
+      <span>Full page</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    </button>
+    <button class="drawer-close drawer-close-light" data-close-drawer aria-label="Close contact">&times;</button>
+    <div id="contactDrawerBody" style="height:100%;"></div>
+  </aside>
+
+  <!-- ── EDITORIAL CASE STUDY VIEW ──────────────────────────────── -->
+  <article class="study-view" id="studyView" aria-live="polite"></article>
+
+  <!-- ── FULL-SCREEN PROJECT SCREENSHOT LIGHTBOX ────────────────── -->
+  <div class="shot-lightbox" id="shotLightbox" role="dialog" aria-modal="true" aria-label="Project screenshot preview" aria-hidden="true">
+    <div class="shot-lightbox-card">
+      <button class="shot-lightbox-close" id="shotLightboxClose" type="button" aria-label="Close preview">&times;</button>
+      <img id="shotLightboxImg" src="" alt="">
+      <video id="shotLightboxVideo" autoplay loop muted playsinline controls style="display:none;"></video>
+      <div class="shot-lightbox-cap" id="shotLightboxCap"></div>
     </div>
-  </section>
+  </div>
 
-  <!-- ══════════════════════════════════════════════════════
-       PROJECTS
-  ══════════════════════════════════════════════════════ -->
-  <section id="projects" class="page-section">
-
-    <div class="forest-bg" aria-hidden="true">
-      <svg class="trees trees-left" viewBox="0 0 420 400" fill="none" preserveAspectRatio="xMinYMax meet">
-        <g fill="#2D6A4F">
-          <polygon points="62,18 30,108 94,108" opacity="0.09"/>
-          <polygon points="62,70 20,165 104,165" opacity="0.09"/>
-          <polygon points="62,118 8,245 116,245" opacity="0.09"/>
-          <rect x="56" y="241" width="12" height="50" opacity="0.09"/>
-          <polygon points="158,55 132,128 184,128" opacity="0.07"/>
-          <polygon points="158,92 122,178 194,178" opacity="0.07"/>
-          <polygon points="158,132 108,238 208,238" opacity="0.07"/>
-          <rect x="152" y="234" width="12" height="42" opacity="0.07"/>
-          <polygon points="248,102 226,160 270,160" opacity="0.055"/>
-          <polygon points="248,132 218,204 278,204" opacity="0.055"/>
-          <rect x="243" y="200" width="10" height="34" opacity="0.055"/>
-          <circle cx="144" cy="302" r="8" opacity="0.065"/>
-          <ellipse cx="170" cy="296" rx="24" ry="17" opacity="0.075"/>
-          <circle cx="193" cy="281" r="13" opacity="0.075"/>
-          <ellipse cx="187" cy="261" rx="5" ry="13" transform="rotate(-10,187,261)" opacity="0.065"/>
-          <ellipse cx="197" cy="259" rx="5" ry="13" transform="rotate(10,197,259)" opacity="0.075"/>
-          <rect x="96" y="310" width="14" height="22" rx="4" opacity="0.06"/>
-          <path d="M80,314 Q103,286 126,314 Z" opacity="0.06"/>
-        </g>
-      </svg>
-      <svg class="trees trees-right" viewBox="0 0 420 400" fill="none" preserveAspectRatio="xMaxYMax meet">
-        <g fill="#2D6A4F">
-          <polygon points="358,18 326,108 390,108" opacity="0.08"/>
-          <polygon points="358,70 316,165 400,165" opacity="0.08"/>
-          <polygon points="358,118 304,245 412,245" opacity="0.08"/>
-          <rect x="352" y="241" width="12" height="50" opacity="0.08"/>
-          <polygon points="260,55 234,128 286,128" opacity="0.065"/>
-          <polygon points="260,92 224,178 296,178" opacity="0.065"/>
-          <polygon points="260,132 210,238 310,238" opacity="0.065"/>
-          <rect x="254" y="234" width="12" height="42" opacity="0.065"/>
-          <polygon points="172,90 150,155 194,155" opacity="0.05"/>
-          <polygon points="172,120 142,198 202,198" opacity="0.05"/>
-          <rect x="167" y="194" width="10" height="34" opacity="0.05"/>
-          <rect x="200" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <rect x="210" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <rect x="236" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <rect x="246" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <ellipse cx="228" cy="300" rx="32" ry="17" opacity="0.075"/>
-          <ellipse cx="250" cy="284" rx="8" ry="13" transform="rotate(-20,250,284)" opacity="0.07"/>
-          <ellipse cx="258" cy="270" rx="12" ry="10" opacity="0.075"/>
-          <ellipse cx="248" cy="261" rx="6" ry="9" transform="rotate(20,248,261)" opacity="0.065"/>
-          <line x1="256" y1="261" x2="246" y2="246" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round" opacity="0.065"/>
-          <line x1="246" y1="246" x2="238" y2="238" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-          <line x1="246" y1="246" x2="250" y2="237" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-          <line x1="262" y1="261" x2="271" y2="246" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round" opacity="0.065"/>
-          <line x1="271" y1="246" x2="265" y2="238" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-          <line x1="271" y1="246" x2="277" y2="238" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="section-head reveal">
-      <div class="section-eyebrow">
-        <svg viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="3"/></svg>
-        The Trails
-      </div>
-      <h2>Projects &amp; Work</h2>
-      <p>From improving AI accuracy at scale to shipping consumer features that reach millions of users.</p>
-    </div>
-
-    <div class="trail-container">
-      <div class="trail-line" id="trailLine"></div>
-
-      <!-- 01 -->
-      <div class="trail-card reveal" data-delay="0">
-        <div class="trail-marker">01</div>
-        <div class="card-body">
-          <div class="card-top-row">
-            <span class="card-badge badge-flagship">Quizlet · AI &amp; ML</span>
-            <h3>Next-Gen AI Grading Platform</h3>
-          </div>
-          <p>Evaluated infrastructure strategies for a next-generation AI grading platform, delivering cost, latency, and scalability recommendations that informed product and investment decisions. Tested across multiple GPU configurations to identify the right balance of performance and quality, ultimately recommending an approach that improved grading accuracy from <strong>κ 0.44 to 0.58</strong>, meaning students get fair credit for their typed answers far more reliably.</p>
-          <div class="card-metrics">
-            <div class="metric-chip"><span class="m-val">κ 0.44→0.58</span><span class="m-key">Accuracy improvement</span></div>
-            <div class="metric-chip"><span class="m-val">68ms</span><span class="m-key">p95 response time</span></div>
-          </div>
-          <div class="card-tags"><span>AI/ML</span><span>Model Evaluation</span><span>Python</span><span>Cloud Infrastructure</span></div>
-        </div>
-      </div>
-
-      <!-- 02 -->
-      <div class="trail-card reveal" data-delay="60">
-        <div class="trail-marker">02</div>
-        <div class="card-body">
-          <div class="card-top-row">
-            <span class="card-badge badge-perf">Quizlet · Engineering</span>
-            <h3>Faster Study Experiences</h3>
-          </div>
-          <p>Root-caused an asyncio event loop bottleneck causing slow question load times for students. Profiled the cache-hit path in Quizlet's AI study service and replaced blocking Pydantic serialization with a raw dict approach, eliminating event loop contention across question generation, sequencing, fallback questions, and study bites, reducing <strong>p95 latency significantly</strong> for 60M+ daily users.</p>
-          <div class="card-metrics">
-            <div class="metric-chip"><span class="m-val">&gt;50%</span><span class="m-key">Latency reduction</span></div>
-          </div>
-          <div class="card-tags"><span>Python</span><span>Performance Engineering</span><span>asyncio</span><span>Monitoring</span></div>
-        </div>
-      </div>
-
-      <!-- 03 -->
-      <div class="trail-card reveal" data-delay="120">
-        <div class="trail-marker">03</div>
-        <div class="card-body">
-          <div class="card-top-row">
-            <span class="card-badge badge-research">Quizlet · Product Analytics</span>
-            <h3>AI Study Question Quality Initiative</h3>
-          </div>
-          <p>Evaluated the quality of AI-generated study questions using a fine-tuned OpenAI model (MCQ Judge) to identify gaps in how well questions matched real student needs. The analysis revealed a <strong>significant quality gap</strong>, leading me to kick off a new initiative to redesign the quality model from the ground up by collecting and evaluating data and updating our rubrics to conform to student quality standards.</p>
-          <div class="card-metrics">
-            <div class="metric-chip"><span class="m-val">5,200+</span><span class="m-key">Questions evaluated</span></div>
-            <div class="metric-chip"><span class="m-val">+228M</span><span class="m-key">Terms/month improved</span></div>
-          </div>
-          <div class="card-tags"><span>AI Evaluation</span><span>Product Analytics</span><span>BigQuery</span><span>SQL</span><span>OpenAI</span></div>
-        </div>
-      </div>
-
-      <!-- 04 -->
-      <div class="trail-card reveal" data-delay="180">
-        <div class="trail-marker">04</div>
-        <div class="card-body">
-          <div class="card-top-row">
-            <span class="card-badge badge-pm">Publicis Sapient · Product Management</span>
-            <h3>AI Analytics Dashboard for Fortune 500</h3>
-          </div>
-          <p>Led product delivery of an AI-powered analytics platform for a Fortune 500 client. The system ingested real-time business data and surfaced insights automatically, including an <strong>AI chatbot that let non-technical executives query live data in plain English</strong>, no analyst required. Owned roadmap, stakeholder alignment, and UX design end-to-end, achieving <strong>95% on-time milestone delivery</strong>.</p>
-          <div class="card-metrics">
-            <div class="metric-chip"><span class="m-val">+15%</span><span class="m-key">BI efficiency</span></div>
-            <div class="metric-chip"><span class="m-val">95%</span><span class="m-key">On-time delivery</span></div>
-            <div class="metric-chip"><span class="m-val">40+</span><span class="m-key">Concepts designed</span></div>
-          </div>
-          <div class="card-tags"><span>Product Management</span><span>GenAI</span><span>Figma</span><span>Roadmapping</span><span>Stakeholder Management</span></div>
-        </div>
-      </div>
-
-      <!-- 05 -->
-      <div class="trail-card reveal" data-delay="240">
-        <div class="trail-marker">05</div>
-        <div class="card-body">
-          <div class="card-top-row">
-            <span class="card-badge badge-security">UCD Research · Cybersecurity</span>
-            <h3>PhishSense: AI Phishing Detection</h3>
-          </div>
-          <p>Phishing attacks hit <strong>84% of businesses in 2024</strong>. I co-developed PhishSense, a Gmail add-on that uses AI to scan incoming emails for phishing signals and explains its reasoning in plain English, turning security alerts into teaching moments. The tool also generates a personal security dashboard showing email threat trends over time. <strong>Awarded the EUReCA Research Grant.</strong></p>
-          <div class="card-tags"><span>AI/ML</span><span>Cybersecurity</span><span>Gmail API</span><span>Product Design</span><span>Research</span></div>
-          <div class="card-link-row">
-            <a href="https://github.com/deveyn-hainey/phishing-dashboard" target="_blank" rel="noopener" class="card-link">
-              View on GitHub
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 06 -->
-      <div class="trail-card reveal" data-delay="300">
-        <div class="trail-marker">06</div>
-        <div class="card-body">
-          <div class="card-top-row">
-            <span class="card-badge badge-search">Quizlet · Search &amp; Discovery</span>
-            <h3>Making Quizlet's Search Smarter</h3>
-          </div>
-          <p>Analyzed terabytes of student search behavior to identify where Quizlet's search was falling short. Led algorithm improvements and evaluation frameworks that drove an increase in search adoption and a <strong>20% improvement in content relevance</strong>, helping students find better study materials faster.</p>
-          <div class="card-metrics">
-            <div class="metric-chip"><span class="m-val">+20%</span><span class="m-key">Content relevance</span></div>
-          </div>
-          <div class="card-tags"><span>Data Analysis</span><span>Content Relevancy</span><span>BigQuery</span><span>SQL</span><span>Product Analytics</span></div>
-        </div>
-      </div>
-
-      <!-- 07 -->
-      <div class="trail-card reveal" data-delay="360">
-        <div class="trail-marker">07</div>
-        <div class="card-body">
-          <div class="card-top-row">
-            <span class="card-badge badge-docs">Quizlet · Product Strategy</span>
-            <h3>AI Platform Alignment: Workspaces</h3>
-          </div>
-          <p>Established and maintained a source-of-truth document to keep our AI team aligned on priorities, clarifying what actually occurred versus what was being communicated across teams. The approach proved valuable beyond the initial project, with SOT docs being adopted for other product features as a team-wide alignment practice.</p>
-          <div class="card-tags"><span>Roadmapping</span><span>Product Strategy</span><span>Technical Documentation</span><span>AI Strategy</span></div>
-        </div>
-      </div>
-
-      <!-- 08 -->
-      <div class="trail-card reveal" data-delay="420">
-        <div class="trail-marker">08</div>
-        <div class="card-body">
-          <div class="card-top-row">
-            <span class="card-badge badge-feature">Quizlet · Product Engineering</span>
-            <h3>Unlocking Diagram Flashcard Study</h3>
-          </div>
-          <p>Enabled diagram content to flow through Quizlet's question generation pipeline by identifying which question types worked for diagram cards and figuring out constraints with the team. Created multiple new question types specifically for diagram content, expanding what students could practice across a previously unsupported category of study materials.</p>
-          <div class="card-tags"><span>Python</span><span>Product Engineering</span><span>Data Modeling</span><span>Testing</span></div>
-        </div>
-      </div>
-
-    </div><!-- /trail-container -->
-
-    <!-- More projects grid -->
-    <div class="more-projects reveal" data-delay="80">
-      <div class="more-head">
-        <h3>More Projects</h3>
-        <p>Academic, research, and personal work</p>
-      </div>
-      <div class="more-grid">
-
-        <div class="more-card reveal" data-delay="0">
-          <span class="more-badge">Data Science</span>
-          <h4>Study Behavior Segmentation</h4>
-          <p>Built an ML model classifying Quizlet users by how they study, revealing that study habits predict long-term retention. Insights informed product strategy for learner engagement.</p>
-          <div class="more-tags"><span>Machine Learning</span><span>BigQuery</span><span>Data Analysis</span></div>
-        </div>
-
-        <div class="more-card reveal" data-delay="60">
-          <span class="more-badge">AI / ML</span>
-          <h4>Predicting Customer Churn</h4>
-          <p>Built a neural network to predict which bank customers are likely to leave, helping financial institutions identify and retain at-risk customers before they churn.</p>
-          <div class="more-tags"><span>Neural Networks</span><span>Python</span><span>Data Science</span></div>
-        </div>
-
-        <div class="more-card reveal" data-delay="120">
-          <span class="more-badge">Data Science</span>
-          <h4>Data Clustering for Course Content</h4>
-          <p>Applied ML clustering techniques (K-Means, Sentence Embeddings, Fuzzy Matching) to group course content more accurately for search and recommendations.</p>
-          <div class="more-tags"><span>Clustering</span><span>Python</span><span>NLP</span><span>Data Analysis</span></div>
-        </div>
-
-        <div class="more-card reveal" data-delay="0">
-          <span class="more-badge">Cybersecurity</span>
-          <h4>Cyber Infrastructure Research</h4>
-          <p>Investigated real-world security breaches, developed defensive frameworks, and presented findings to academic and industry audiences as part of the EUReCA grant initiative.</p>
-          <div class="more-tags"><span>Cybersecurity</span><span>Research</span><span>Threat Analysis</span></div>
-        </div>
-
-        <div class="more-card reveal" data-delay="60">
-          <span class="more-badge">Database Systems</span>
-          <h4>Car Rental Database System</h4>
-          <p>Designed and built a complete database system from scratch: entity-relationship modeling, schema design, SQL queries, and statistical analysis on the data.</p>
-          <div class="more-tags"><span>SQL</span><span>Database Design</span><span>Data Analysis</span></div>
-        </div>
-
-        <div class="more-card reveal" data-delay="120">
-          <span class="more-badge">Systems</span>
-          <h4>Computer Networking Project</h4>
-          <p>Built client-server communication software from scratch in C, implementing TCP and UDP protocols to understand how applications communicate across networks.</p>
-          <div class="more-tags"><span>C</span><span>Networking</span><span>Systems Programming</span></div>
-        </div>
-
-        <div class="more-card reveal" data-delay="0">
-          <span class="more-badge">Product Design</span>
-          <h4>Engineering Design: Resume Booth</h4>
-          <p>Designed and prototyped a smart resume booth, a physical kiosk concept with a 3D-printed prototype and companion app, and presented to professors and campus leadership.</p>
-          <div class="more-tags"><span>Product Design</span><span>3D Printing</span><span>UX/UI</span><span>Figma</span></div>
-        </div>
-
-        <div class="more-card reveal" data-delay="60">
-          <span class="more-badge">VR / Engineering</span>
-          <h4>360° VR Training Platform</h4>
-          <p>Led development and launch of a VR onboarding experience at Lockheed Martin, improving training for hundreds of employees and securing buy-in from 5 military executives.</p>
-          <div class="more-tags"><span>VR</span><span>Product Development</span><span>Stakeholder Management</span></div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════════════════════
-       ABOUT
-  ══════════════════════════════════════════════════════ -->
-  <section id="about" class="page-section">
-
-    <div class="forest-bg" aria-hidden="true">
-      <svg class="trees trees-left" viewBox="0 0 420 400" fill="none" preserveAspectRatio="xMinYMax meet">
-        <g fill="#2D6A4F">
-          <polygon points="62,18 30,108 94,108" opacity="0.09"/>
-          <polygon points="62,70 20,165 104,165" opacity="0.09"/>
-          <polygon points="62,118 8,245 116,245" opacity="0.09"/>
-          <rect x="56" y="241" width="12" height="50" opacity="0.09"/>
-          <polygon points="158,55 132,128 184,128" opacity="0.07"/>
-          <polygon points="158,92 122,178 194,178" opacity="0.07"/>
-          <polygon points="158,132 108,238 208,238" opacity="0.07"/>
-          <rect x="152" y="234" width="12" height="42" opacity="0.07"/>
-          <polygon points="248,102 226,160 270,160" opacity="0.055"/>
-          <polygon points="248,132 218,204 278,204" opacity="0.055"/>
-          <rect x="243" y="200" width="10" height="34" opacity="0.055"/>
-          <circle cx="144" cy="302" r="8" opacity="0.065"/>
-          <ellipse cx="170" cy="296" rx="24" ry="17" opacity="0.075"/>
-          <circle cx="193" cy="281" r="13" opacity="0.075"/>
-          <ellipse cx="187" cy="261" rx="5" ry="13" transform="rotate(-10,187,261)" opacity="0.065"/>
-          <ellipse cx="197" cy="259" rx="5" ry="13" transform="rotate(10,197,259)" opacity="0.075"/>
-          <rect x="96" y="310" width="14" height="22" rx="4" opacity="0.06"/>
-          <path d="M80,314 Q103,286 126,314 Z" opacity="0.06"/>
-        </g>
-      </svg>
-      <svg class="trees trees-right" viewBox="0 0 420 400" fill="none" preserveAspectRatio="xMaxYMax meet">
-        <g fill="#2D6A4F">
-          <polygon points="358,18 326,108 390,108" opacity="0.08"/>
-          <polygon points="358,70 316,165 400,165" opacity="0.08"/>
-          <polygon points="358,118 304,245 412,245" opacity="0.08"/>
-          <rect x="352" y="241" width="12" height="50" opacity="0.08"/>
-          <polygon points="260,55 234,128 286,128" opacity="0.065"/>
-          <polygon points="260,92 224,178 296,178" opacity="0.065"/>
-          <polygon points="260,132 210,238 310,238" opacity="0.065"/>
-          <rect x="254" y="234" width="12" height="42" opacity="0.065"/>
-          <polygon points="172,90 150,155 194,155" opacity="0.05"/>
-          <polygon points="172,120 142,198 202,198" opacity="0.05"/>
-          <rect x="167" y="194" width="10" height="34" opacity="0.05"/>
-          <rect x="200" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <rect x="210" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <rect x="236" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <rect x="246" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <ellipse cx="228" cy="300" rx="32" ry="17" opacity="0.075"/>
-          <ellipse cx="250" cy="284" rx="8" ry="13" transform="rotate(-20,250,284)" opacity="0.07"/>
-          <ellipse cx="258" cy="270" rx="12" ry="10" opacity="0.075"/>
-          <ellipse cx="248" cy="261" rx="6" ry="9" transform="rotate(20,248,261)" opacity="0.065"/>
-          <line x1="256" y1="261" x2="246" y2="246" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round" opacity="0.065"/>
-          <line x1="246" y1="246" x2="238" y2="238" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-          <line x1="246" y1="246" x2="250" y2="237" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-          <line x1="262" y1="261" x2="271" y2="246" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round" opacity="0.065"/>
-          <line x1="271" y1="246" x2="265" y2="238" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-          <line x1="271" y1="246" x2="277" y2="238" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="about-wrap">
-      <div class="section-head reveal">
-        <div class="section-eyebrow">
-          <svg viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="3"/></svg>
-          The Explorer
-        </div>
-        <h2>About Me</h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-bio reveal">
-          <p class="bio-lead">I'm an engineer and data + product enthusiast based in Denver, Colorado, and I care deeply about building things that actually help people.</p>
-          <p>I graduated from the University of Colorado Denver with a BS in Computer Science, a minor in Data Science, and a certificate in Cybersecurity. Most recently, I've been at Quizlet, growing from a data science research assistant to an ML Associate to an AI &amp; ML Engineer, working on the systems that power how millions of students study every day.</p>
-          <p>My work lives at the intersection of product and engineering. I dig into data to find what's actually hurting users, then build solutions to fix it. That might mean improving an AI grading model, redesigning how search results are ranked, or building tools that make complex data accessible to teams across the organization.</p>
-          <p>Outside of work, I'm happiest on a hiking trail somewhere in Colorado. You'll also find me in the kitchen experimenting with new recipes (the chocolate chip cookie is still a work in progress) or planning the next trip somewhere in the world.</p>
-          <div class="about-social">
-            <a href="https://github.com/deveyn-hainey" target="_blank" rel="noopener" class="social-pill">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-              GitHub
-            </a>
-            <a href="https://linkedin.com/in/deveyn-hainey" target="_blank" rel="noopener" class="social-pill">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              LinkedIn
-            </a>
-            <a href="mailto:deveynnhainey@gmail.com" class="social-pill">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              Email
-            </a>
-          </div>
-        </div>
-
-        <div class="about-right">
-          <div class="skills-block reveal" data-delay="100">
-            <h3 class="block-title">What I Work With</h3>
-            <div class="skill-groups">
-              <div class="skill-group">
-                <span class="sg-label">AI &amp; Machine Learning</span>
-                <div class="sg-pills"><span>Python</span><span>OpenAI</span><span>Gemini</span><span>AI Evaluation</span><span>A/B Testing</span></div>
-              </div>
-              <div class="skill-group">
-                <span class="sg-label">Data &amp; Analytics</span>
-                <div class="sg-pills"><span>SQL</span><span>BigQuery</span><span>dbt</span><span>Airflow</span><span>Periscope</span><span>GCP</span></div>
-              </div>
-              <div class="skill-group">
-                <span class="sg-label">Product</span>
-                <div class="sg-pills"><span>Product Analytics</span><span>Roadmapping</span><span>A/B Testing</span><span>Stakeholder Engagement</span><span>Figma</span><span>Jira</span></div>
-              </div>
-              <div class="skill-group">
-                <span class="sg-label">Infrastructure &amp; Monitoring</span>
-                <div class="sg-pills"><span>Cloud (GCP)</span><span>Datadog</span><span>GrowthBook</span><span>Postman</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="edu-block reveal" data-delay="200">
-            <h3 class="block-title">Education</h3>
-            <div class="edu-item">
-              <div class="edu-row"><strong>BS Computer Science</strong><span class="edu-year">2020 – 2025</span></div>
-              <div class="edu-school">University of Colorado Denver</div>
-              <div class="edu-sub">Minor in Data Science &nbsp;·&nbsp; Certificate in Cybersecurity</div>
-            </div>
-            <div class="cert-chips">
-              <span>SAFe 6.0 POPM</span><span>CompTIA Security+</span><span>GCP GenAI for Developers</span><span>Udacity SQL</span>
-            </div>
-          </div>
-
-          <div class="hobbies-block reveal" data-delay="300">
-            <h3 class="block-title">Beyond the Terminal</h3>
-            <div class="hobby-list">
-              <div class="hobby-item">
-                <span class="h-icon">🏔️</span>
-                <div><strong>Hiking</strong><span>Exploring Colorado's trails, because even engineers need outdoor debugging sessions.</span></div>
-              </div>
-              <div class="hobby-item">
-                <span class="h-icon">🍪</span>
-                <div><strong>Baking</strong><span>Perpetually iterating on the perfect chocolate chip cookie. Still in beta.</span></div>
-              </div>
-              <div class="hobby-item">
-                <span class="h-icon">✈️</span>
-                <div><strong>Traveling</strong><span>Finding inspiration in new cultures, food, and people around the world.</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════════════════════
-       RESUME
-  ══════════════════════════════════════════════════════ -->
-  <section id="resume" class="page-section">
-
-    <div class="forest-bg" aria-hidden="true">
-      <svg class="trees trees-left" viewBox="0 0 420 400" fill="none" preserveAspectRatio="xMinYMax meet">
-        <g fill="#2D6A4F">
-          <polygon points="62,18 30,108 94,108" opacity="0.09"/>
-          <polygon points="62,70 20,165 104,165" opacity="0.09"/>
-          <polygon points="62,118 8,245 116,245" opacity="0.09"/>
-          <rect x="56" y="241" width="12" height="50" opacity="0.09"/>
-          <polygon points="158,55 132,128 184,128" opacity="0.07"/>
-          <polygon points="158,92 122,178 194,178" opacity="0.07"/>
-          <polygon points="158,132 108,238 208,238" opacity="0.07"/>
-          <rect x="152" y="234" width="12" height="42" opacity="0.07"/>
-          <polygon points="248,102 226,160 270,160" opacity="0.055"/>
-          <polygon points="248,132 218,204 278,204" opacity="0.055"/>
-          <rect x="243" y="200" width="10" height="34" opacity="0.055"/>
-          <circle cx="144" cy="302" r="8" opacity="0.065"/>
-          <ellipse cx="170" cy="296" rx="24" ry="17" opacity="0.075"/>
-          <circle cx="193" cy="281" r="13" opacity="0.075"/>
-          <ellipse cx="187" cy="261" rx="5" ry="13" transform="rotate(-10,187,261)" opacity="0.065"/>
-          <ellipse cx="197" cy="259" rx="5" ry="13" transform="rotate(10,197,259)" opacity="0.075"/>
-          <rect x="96" y="310" width="14" height="22" rx="4" opacity="0.06"/>
-          <path d="M80,314 Q103,286 126,314 Z" opacity="0.06"/>
-        </g>
-      </svg>
-      <svg class="trees trees-right" viewBox="0 0 420 400" fill="none" preserveAspectRatio="xMaxYMax meet">
-        <g fill="#2D6A4F">
-          <polygon points="358,18 326,108 390,108" opacity="0.08"/>
-          <polygon points="358,70 316,165 400,165" opacity="0.08"/>
-          <polygon points="358,118 304,245 412,245" opacity="0.08"/>
-          <rect x="352" y="241" width="12" height="50" opacity="0.08"/>
-          <polygon points="260,55 234,128 286,128" opacity="0.065"/>
-          <polygon points="260,92 224,178 296,178" opacity="0.065"/>
-          <polygon points="260,132 210,238 310,238" opacity="0.065"/>
-          <rect x="254" y="234" width="12" height="42" opacity="0.065"/>
-          <polygon points="172,90 150,155 194,155" opacity="0.05"/>
-          <polygon points="172,120 142,198 202,198" opacity="0.05"/>
-          <rect x="167" y="194" width="10" height="34" opacity="0.05"/>
-          <rect x="200" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <rect x="210" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <rect x="236" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <rect x="246" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <ellipse cx="228" cy="300" rx="32" ry="17" opacity="0.075"/>
-          <ellipse cx="250" cy="284" rx="8" ry="13" transform="rotate(-20,250,284)" opacity="0.07"/>
-          <ellipse cx="258" cy="270" rx="12" ry="10" opacity="0.075"/>
-          <ellipse cx="248" cy="261" rx="6" ry="9" transform="rotate(20,248,261)" opacity="0.065"/>
-          <line x1="256" y1="261" x2="246" y2="246" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round" opacity="0.065"/>
-          <line x1="246" y1="246" x2="238" y2="238" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-          <line x1="246" y1="246" x2="250" y2="237" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-          <line x1="262" y1="261" x2="271" y2="246" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round" opacity="0.065"/>
-          <line x1="271" y1="246" x2="265" y2="238" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-          <line x1="271" y1="246" x2="277" y2="238" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="resume-wrap">
-      <div class="section-head reveal">
-        <div class="section-eyebrow">
-          <svg viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="3"/></svg>
-          Experience
-        </div>
-        <h2>Resume</h2>
-        <a href="https://drive.google.com/file/d/1IuWEKcTT-8KJ2VXFDJ4lZQZTuBIoD7Cp/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:16px;display:inline-flex;">
-          Download PDF
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M10 3v10M5 9l5 5 5-5"/><path d="M3 16h14"/></svg>
-        </a>
-      </div>
-
-      <div class="res-doc reveal">
-        <div class="res-namecard">
-          <h2>Deveyn Hainey</h2>
-          <div class="res-contacts">
-            <a href="tel:7208836220">720-883-6220</a>
-            <a href="mailto:deveynnhainey@gmail.com">deveynnhainey@gmail.com</a>
-            <a href="https://linkedin.com/in/deveyn-hainey" target="_blank" rel="noopener">linkedin.com/in/deveyn-hainey</a>
-          </div>
-        </div>
-
-        <div class="res-section">
-          <h3 class="res-sec-title">Education</h3>
-          <div class="res-edu-item">
-            <div class="res-edu-top"><strong>University of Colorado, Denver</strong><span>Denver, Colorado</span></div>
-            <div class="res-edu-degree">Bachelor of Science in Computer Science &nbsp;·&nbsp; Minor in Data Science &nbsp;·&nbsp; Certificate in Cybersecurity</div>
-          </div>
-        </div>
-
-        <div class="res-section">
-          <h3 class="res-sec-title">Work Experience</h3>
-
-          <div class="res-job">
-            <div class="res-job-header"><span class="res-company">Quizlet</span><span class="res-location">Denver, Colorado</span></div>
-            <div class="res-role">
-              <div class="res-role-header"><strong>Engineer, AI &amp; ML</strong><span>July 2025 – Present</span></div>
-              <ul>
-                <li>Prioritized and drove latency improvement initiatives for a high-traffic AI service serving 60M+ users, delivering the platform's largest performance gains.</li>
-                <li>Led delivery of an LLM-powered explanation experience using OpenAI and Gemini models, partnering across product, engineering, and AI teams to launch AI-assisted learning experiences for millions of users.</li>
-                <li>Defined infrastructure and model evaluation strategy for a next-generation AI grading platform, informing product investment decisions across cost, latency, and scalability tradeoffs.</li>
-                <li>Defined AI quality metrics and evaluation frameworks that uncovered a 58.9% quality gap, building the business case and roadmap for a major model rewrite initiative.</li>
-              </ul>
-            </div>
-            <div class="res-role">
-              <div class="res-role-header"><strong>Machine Learning Associate</strong><span>September 2024 – July 2025</span></div>
-              <ul>
-                <li>Established search quality metrics and evaluation frameworks that identified ranking opportunities, contributing to a 25% increase in search adoption.</li>
-                <li>Drove experimentation, algorithm evaluation, and product analytics efforts that informed product decisions across search, recommendations, and learning experiences.</li>
-                <li>Built dashboards and insights on user engagement, search behavior, and learning patterns that guided product strategy and feature enhancements.</li>
-              </ul>
-            </div>
-            <div class="res-role">
-              <div class="res-role-header"><strong>Content Discovery (Data Science) Research Assistant</strong><span>June 2023 – September 2024</span></div>
-              <ul>
-                <li>Analyzed terabytes of user behavior data to identify friction points and prioritize product improvements, contributing to a 20% increase in key performance metrics.</li>
-                <li>Partnered with engineering and data science teams to improve search relevance and recommendation quality, increasing search effectiveness by 20% and improving user satisfaction.</li>
-                <li>Led initiatives to improve textbook content discovery by defining ranking requirements and success metrics, resulting in a 40% improvement in search result quality.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="res-job">
-            <div class="res-job-header"><span class="res-company">University of Colorado Denver</span><span class="res-location">Denver, Colorado</span></div>
-            <div class="res-role">
-              <div class="res-role-header"><strong>Assistant Researcher</strong><span>September 2024 – May 2025</span></div>
-              <ul>
-                <li>Orchestrated proof-of-concept security tools tested by 30+ faculty and students; provided technical reports and presentations to academic and industry audiences.</li>
-                <li>Awarded the EUReCA Grant for co-developing PhishSense, a Gmail add-on that scans emails for phishing threats, provides detailed reasoning, and generates an insights dashboard.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="res-job">
-            <div class="res-job-header"><span class="res-company">Publicis Sapient</span><span class="res-location">Chicago, Illinois</span></div>
-            <div class="res-role">
-              <div class="res-role-header"><strong>Product Management Intern</strong><span>June 2024 – August 2024</span></div>
-              <ul>
-                <li>Led delivery of a Fortune 500 AI initiative, developing a proof-of-concept solution that improved business intelligence efficiency by 15%.</li>
-                <li>Owned roadmap execution and stakeholder alignment for an enterprise AI platform, achieving 95% on-time milestone delivery.</li>
-                <li>Designed 40+ product concepts and user flows for a web-based AI application, accelerating collaboration between design and engineering teams.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="res-job">
-            <div class="res-job-header"><span class="res-company">Lockheed Martin</span><span class="res-location">Littleton, Colorado</span></div>
-            <div class="res-role">
-              <div class="res-role-header"><strong>Space Tech – Software Engineering Intern</strong><span>April 2020 – November 2020</span></div>
-              <ul>
-                <li>Led development and launch of a 360° VR training platform, improving onboarding experiences for hundreds of employees.</li>
-                <li>Secured buy-in from 5 military executives by delivering product demonstrations and communicating business and technical value.</li>
-                <li>Drove usability improvements to enterprise systems, increasing accessibility and user efficiency by 76%.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="res-section">
-          <h3 class="res-sec-title">Skills &amp; Certifications</h3>
-          <div class="res-skills-grid">
-            <div><strong>Technical</strong><p>Python, SQL, OpenAI, Gemini, vLLM, BigQuery, dbt, Airflow, Figma, Datadog, GrowthBook, Periscope, GCP</p></div>
-            <div><strong>Product</strong><p>Product Strategy, A/B Testing, Product Analytics, Agile Development, Roadmapping, Stakeholder Engagement, Jira, Confluence</p></div>
-            <div><strong>Certifications</strong><p>Agile (SAFe POPM), CompTIA Security+, Udacity SQL for Data Analysis, GCP GenAI for Developers</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════════════════════
-       CONTACT
-  ══════════════════════════════════════════════════════ -->
-  <section id="contact" class="page-section">
-
-    <div class="forest-bg" aria-hidden="true">
-      <svg class="trees trees-left" viewBox="0 0 420 400" fill="none" preserveAspectRatio="xMinYMax meet">
-        <g fill="#2D6A4F">
-          <polygon points="62,18 30,108 94,108" opacity="0.09"/>
-          <polygon points="62,70 20,165 104,165" opacity="0.09"/>
-          <polygon points="62,118 8,245 116,245" opacity="0.09"/>
-          <rect x="56" y="241" width="12" height="50" opacity="0.09"/>
-          <polygon points="158,55 132,128 184,128" opacity="0.07"/>
-          <polygon points="158,92 122,178 194,178" opacity="0.07"/>
-          <polygon points="158,132 108,238 208,238" opacity="0.07"/>
-          <rect x="152" y="234" width="12" height="42" opacity="0.07"/>
-          <polygon points="248,102 226,160 270,160" opacity="0.055"/>
-          <polygon points="248,132 218,204 278,204" opacity="0.055"/>
-          <rect x="243" y="200" width="10" height="34" opacity="0.055"/>
-          <circle cx="144" cy="302" r="8" opacity="0.065"/>
-          <ellipse cx="170" cy="296" rx="24" ry="17" opacity="0.075"/>
-          <circle cx="193" cy="281" r="13" opacity="0.075"/>
-          <ellipse cx="187" cy="261" rx="5" ry="13" transform="rotate(-10,187,261)" opacity="0.065"/>
-          <ellipse cx="197" cy="259" rx="5" ry="13" transform="rotate(10,197,259)" opacity="0.075"/>
-          <rect x="96" y="310" width="14" height="22" rx="4" opacity="0.06"/>
-          <path d="M80,314 Q103,286 126,314 Z" opacity="0.06"/>
-        </g>
-      </svg>
-      <svg class="trees trees-right" viewBox="0 0 420 400" fill="none" preserveAspectRatio="xMaxYMax meet">
-        <g fill="#2D6A4F">
-          <polygon points="358,18 326,108 390,108" opacity="0.08"/>
-          <polygon points="358,70 316,165 400,165" opacity="0.08"/>
-          <polygon points="358,118 304,245 412,245" opacity="0.08"/>
-          <rect x="352" y="241" width="12" height="50" opacity="0.08"/>
-          <polygon points="260,55 234,128 286,128" opacity="0.065"/>
-          <polygon points="260,92 224,178 296,178" opacity="0.065"/>
-          <polygon points="260,132 210,238 310,238" opacity="0.065"/>
-          <rect x="254" y="234" width="12" height="42" opacity="0.065"/>
-          <polygon points="172,90 150,155 194,155" opacity="0.05"/>
-          <polygon points="172,120 142,198 202,198" opacity="0.05"/>
-          <rect x="167" y="194" width="10" height="34" opacity="0.05"/>
-          <rect x="200" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <rect x="210" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <rect x="236" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <rect x="246" y="308" width="7" height="26" rx="3.5" opacity="0.065"/>
-          <ellipse cx="228" cy="300" rx="32" ry="17" opacity="0.075"/>
-          <ellipse cx="250" cy="284" rx="8" ry="13" transform="rotate(-20,250,284)" opacity="0.07"/>
-          <ellipse cx="258" cy="270" rx="12" ry="10" opacity="0.075"/>
-          <ellipse cx="248" cy="261" rx="6" ry="9" transform="rotate(20,248,261)" opacity="0.065"/>
-          <line x1="256" y1="261" x2="246" y2="246" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round" opacity="0.065"/>
-          <line x1="246" y1="246" x2="238" y2="238" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-          <line x1="246" y1="246" x2="250" y2="237" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-          <line x1="262" y1="261" x2="271" y2="246" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round" opacity="0.065"/>
-          <line x1="271" y1="246" x2="265" y2="238" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-          <line x1="271" y1="246" x2="277" y2="238" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" opacity="0.065"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="contact-wrap">
-      <div class="section-head reveal">
-        <div class="section-eyebrow">
-          <svg viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="3"/></svg>
-          Find Me in the Forest
-        </div>
-        <h2>Get in Touch</h2>
-        <p>Whether you have an opportunity, a question, or just want to talk AI and data, my inbox is open.</p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-form-wrap reveal">
-          <form class="contact-form" action="mailto:deveynnhainey@gmail.com" method="GET" enctype="text/plain">
-            <div class="form-group"><label for="cf-name">Name</label><input type="text" id="cf-name" name="name" placeholder="Your name" required></div>
-            <div class="form-group"><label for="cf-email">Email</label><input type="email" id="cf-email" name="email" placeholder="your@email.com" required></div>
-            <div class="form-group"><label for="cf-message">Message</label><textarea id="cf-message" name="body" rows="5" placeholder="What's on your mind?" required></textarea></div>
-            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
-          </form>
-        </div>
-
-        <div class="contact-side reveal" data-delay="100">
-          <h3>Or reach me directly</h3>
-          <div class="ccard-list">
-            <a href="mailto:deveynnhainey@gmail.com" class="ccard">
-              <div class="ccard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-              <div class="ccard-text"><span class="ccard-label">Email</span><span class="ccard-value">deveynnhainey@gmail.com</span></div>
-              <svg class="ccard-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
-            </a>
-            <a href="https://github.com/deveyn-hainey" target="_blank" rel="noopener" class="ccard">
-              <div class="ccard-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></div>
-              <div class="ccard-text"><span class="ccard-label">GitHub</span><span class="ccard-value">@deveyn-hainey</span></div>
-              <svg class="ccard-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
-            </a>
-            <a href="https://linkedin.com/in/deveyn-hainey" target="_blank" rel="noopener" class="ccard">
-              <div class="ccard-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
-              <div class="ccard-text"><span class="ccard-label">LinkedIn</span><span class="ccard-value">linkedin.com/in/deveyn-hainey</span></div>
-              <svg class="ccard-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
-            </a>
-          </div>
-          <blockquote class="forest-quote">
-            <svg class="fq-leaf" viewBox="0 0 40 56" fill="none" aria-hidden="true">
-              <path d="M20 4C10 4 4 14 4 26C4 40 10 52 20 52C20 52 20 30 36 20C36 20 32 4 20 4Z" fill="#2D6A4F" opacity="0.12"/>
-            </svg>
-            <p>"Not all those who wander are lost. Some are just exploring the data."</p>
-          </blockquote>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <svg viewBox="0 0 20 24" fill="none" width="16" height="16"><path d="M10 2C5 2 2 7 2 12C2 17 5 22 10 22C10 22 10 13 17 9C17 9 15 2 10 2Z" fill="currentColor" opacity="0.8"/></svg>
-        <span>Deveyn Hainey</span>
-      </div>
-      <p class="footer-copy">Built with curiosity &amp; lots of coffee &nbsp;·&nbsp; Denver, CO &nbsp;·&nbsp; 2025</p>
-      <div class="footer-links">
-        <a href="https://github.com/deveyn-hainey" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com/in/deveyn-hainey" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://drive.google.com/file/d/1IuWEKcTT-8KJ2VXFDJ4lZQZTuBIoD7Cp/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+  <script type="module" src="js/main.js?v=47"></script>
 </body>
 </html>

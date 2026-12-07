@@ -1,0 +1,65 @@
+@media (max-width: 1024px) {
+  .fidget-sub-hint { display: none; }
+  .fidget-tile { flex: 0 0 280px; }
+  .fidget-tile.fidget-tile-all { flex: 0 0 200px; height: 168px; }
+  .profile-photo-wall,
+  .proj-visual-grid,
+  .page-projects-grid,
+  .page-photo-wall,
+  .skills-index-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .profile-facts { grid-template-columns: 1fr; }
+
+  .ab-fw-tiles { grid-template-columns: repeat(2, 1fr); }
+  .proj-workspace { padding: 86px 18px 18px 18px; }
+  .skills-frame { padding: 86px 18px 18px 18px; }
+  .ab-coach-sidecard { display: none; }
+  .ab-office-frame { grid-template-columns: 1fr; }
+  .ab-office-feed { display: none; }
+  .ab-qz-app { grid-template-columns: 1fr; }
+  .ab-qz-side { display: none; }
+
+  .study-shell,
+  .study-shell.study-shell-wide,
+  .study-shell.study-shell-page { grid-template-columns: 1fr; gap: 24px; }
+  .study-rail { position: static; height: auto; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .study-rail-friends-wrap { display: none; }
+  .study-toc { flex-direction: row; flex-wrap: wrap; gap: 14px; }
+}
+
+@media (max-width: 720px) {
+  .archive-era-shots,
+  .study-shot-grid { grid-template-columns: 1fr; }
+  .hero-3d-sculpture,
+  .hero-friends-hint { display: none; }
+
+  .top-nav { padding: 0 14px; }
+  .nav-left { gap: 10px; }
+  .nav-links { gap: 10px; }
+  .nav-carousel-only { display: none !important; }
+  .carousel-arrow { display: none; }
+
+  .big-tab {
+    width: calc(100vw - 32px) !important;
+    border-radius: 36px;
+  }
+
+  .card-scroll { padding: 28px 22px 32px; }
+  .study-view { padding: 74px 16px 80px; }
+  .study-hero { padding: 32px 24px 28px; border-radius: 26px; }
+  .study-visual-frame { height: 290px; }
+  .page-projects-grid { grid-template-columns: 1fr; }
+  .skill-snippet-cols { grid-template-columns: 1fr; gap: 12px; }
+  .skill-snippet-box + .skill-snippet-box { padding-left: 4px; padding-top: 12px; border-left: none; border-top: 1px solid var(--sk-divider, var(--border)); }
+  .skills-orbit-stage.full-stage { height: 74vh; min-height: 460px; }
+  .orbit-node { width: 84px; height: 84px; }
+  .orbit-node-text { font-size: 11px; }
+  .skill-float-overlay { left: 12px; right: 12px; bottom: 12px; }
+  .page-surface-card,
+  .page-resume-sheet { padding: 22px 20px; border-radius: 22px; }
+}
+
+@media (max-width: 640px) {
+  .proj-detail-shots { grid-template-columns: 1fr; }
+}
