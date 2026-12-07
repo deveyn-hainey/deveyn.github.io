@@ -1718,3 +1718,229 @@
   color: var(--text-muted);
   margin-bottom: 14px;
 }
+
+/* ==========================================================================
+   DARK MODE: ARTBOARDS & FIDGET RAIL TILES (MATCHING PROJECTS & SKILLS)
+   ========================================================================== */
+
+/* Quizlet AI artboard */
+[data-theme="dark"] .ab-qz-app {
+  background: #16161c;
+  color: #f4f4f6;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .ab-qz-side {
+  background: #111117;
+  border-right-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .ab-qz-user {
+  color: #f4f4f6;
+}
+
+[data-theme="dark"] .ab-qz-nav {
+  color: #a1a1aa;
+}
+
+[data-theme="dark"] .ab-qz-nav.active {
+  background: rgba(255, 255, 255, 0.09);
+  color: #f4f4f6;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .ab-qz-heading {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .ab-qz-heading h3 {
+  color: #f4f4f6;
+}
+
+[data-theme="dark"] .ab-qz-chip {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .ab-qz-row {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .ab-qz-row strong {
+  color: #f4f4f6;
+}
+
+[data-theme="dark"] .ab-qz-row span.muted {
+  color: #a1a1aa;
+}
+
+[data-theme="dark"] .ab-qz-pill {
+  background: rgba(99, 102, 241, 0.2);
+  color: #c7d2fe;
+}
+
+[data-theme="dark"] .ab-qz-pill.green {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .ab-qz-pill.amber {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fde68a;
+}
+
+/* Coach Rules artboard */
+[data-theme="dark"] .ab-coach {
+  background: linear-gradient(145deg, #0f766e 0%, #0284c7 50%, #4f46e5 100%);
+}
+
+[data-theme="dark"] .ab-coach-sidecard {
+  background: rgba(22, 22, 28, 0.94);
+  color: #f4f4f6;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="dark"] .ab-coach-center {
+  background: #16161c;
+  color: #f4f4f6;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .ab-coach-bar {
+  background: #1c1c24;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+[data-theme="dark"] .ab-coach-bar span {
+  color: #a1a1aa;
+}
+
+[data-theme="dark"] .ab-coach-headline {
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .ab-coach-copy {
+  color: #a1a1aa;
+}
+
+[data-theme="dark"] .ab-mini-row {
+  background: #1e1e27;
+  color: #e4e4e7;
+}
+
+[data-theme="dark"] .ab-mini-pill {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+}
+
+/* Agent Office artboard */
+[data-theme="dark"] .ab-office-frame {
+  background: #16161c;
+  color: #f4f4f6;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .ab-office-canvas {
+  background: radial-gradient(circle at 50% 42%, #232642 0%, #151726 70%, #11131f 100%);
+  border-right-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .ab-office-feed {
+  background: #14141b;
+}
+
+[data-theme="dark"] .ab-feed-title {
+  color: #71717a;
+}
+
+[data-theme="dark"] .ab-feed-item {
+  background: #1d1e28;
+  border-color: rgba(255, 255, 255, 0.07);
+  color: #a1a1aa;
+}
+
+[data-theme="dark"] .ab-feed-item strong {
+  color: #f4f4f6;
+}
+
+[data-theme="dark"] .ab-feed-item.approval {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.32);
+  color: #fde68a;
+}
+
+[data-theme="dark"] .ab-feed-item.approval strong {
+  color: #fef3c7;
+}
+
+/* Fieldwork artboard (dark sheet + luminous pastel thumbnails, matching Projects) */
+[data-theme="dark"] .ab-fw-step1 {
+  background: #16161c;
+  color: #f4f4f6;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .ab-fw-toolbar {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .ab-fw-toolbar-title,
+[data-theme="dark"] .fidget-tile .ab-fw-toolbar-title {
+  color: #f4f4f6;
+}
+
+[data-theme="dark"] .ab-fw-btn {
+  background: #1e1e27;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e4e4e7;
+}
+
+[data-theme="dark"] .ab-fw-btn.dark {
+  background: #f4f4f6;
+  color: #111114;
+  border-color: #f4f4f6;
+}
+
+[data-theme="dark"] .ab-fw-card strong {
+  color: #f4f4f6;
+}
+
+[data-theme="dark"] .ab-fw-card span {
+  color: #a1a1aa;
+}
+
+/* Fidget rail tiles & badges */
+[data-theme="dark"] .fidget-tile-badge {
+  background: rgba(22, 22, 28, 0.92);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+  color: #f4f4f6;
+}
+
+[data-theme="dark"] .fidget-tile-badge > div span {
+  color: #a1a1aa;
+  opacity: 0.9;
+}
+
+[data-theme="dark"] .fidget-tile-badge .fidget-tile-arrow {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f4f4f6;
+}
+
+[data-theme="dark"] .fidget-extra-sheet {
+  background: #16161c;
+  color: #f4f4f6;
+}
+
+[data-theme="dark"] .fe-pill.mint {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.3);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .fe-pill.violet {
+  background: rgba(139, 92, 246, 0.18);
+  border-color: rgba(167, 139, 250, 0.34);
+  color: #ddd6fe;
+}

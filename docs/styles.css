@@ -1,7 +1,7 @@
 @import url('./styles/tokens.css');
 @import url('./styles/layout.css');
 @import url('./styles/components.css');
-@import url('./styles/views.css');
+@import url('./styles/views.css?v=50');
 @import url('./styles/study.css');
 @import url('./styles/skills.css');
 @import url('./styles/responsive.css');

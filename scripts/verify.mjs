@@ -43,7 +43,7 @@ function checkCSS(file, source) {
   const manifest = source.replace(/\/\*[\s\S]*?\*\//g, '').trim();
   const imports = [...manifest.matchAll(/@import\s+(?:url\(\s*)?['"]?([^\s'")]+)['"]?\s*\)?\s*;/gi)];
   const expected = layers.map(layer => `styles/${layer}.css`);
-  const actual = imports.map(match => path.posix.normalize(match[1]));
+  const actual = imports.map(match => path.posix.normalize(match[1].split(/[?#]/, 1)[0]));
   if (actual.join('\n') !== expected.join('\n') || manifest.replaceAll(/@import[^;]+;/gi, '').trim()) {
     problems.add('styles.css: expected only the seven stylesheet imports in cascade order');
   }
