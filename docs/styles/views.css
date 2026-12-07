@@ -575,6 +575,10 @@
   visibility: hidden;
 }
 
+.fidget-stage.hidden * {
+  pointer-events: none !important;
+}
+
 .fidget-banner {
   position: absolute;
   top: calc(var(--nav-h) + 10px);
@@ -712,10 +716,17 @@
   padding: 16px 14px 0;
   overflow-x: auto;
   overflow-y: hidden;
-  scroll-behavior: smooth;
   scrollbar-width: none;
   pointer-events: auto;
+  overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  cursor: grab;
+}
+
+.fidget-tiles.dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .fidget-tiles::-webkit-scrollbar { display: none; }
@@ -1312,6 +1323,9 @@
   padding: 20px 26px 32px;
   scrollbar-width: thin;
   scrollbar-color: rgba(128, 128, 128, 0.25) transparent;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 .resume-frame {

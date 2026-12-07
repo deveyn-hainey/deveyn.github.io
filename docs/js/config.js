@@ -57,16 +57,16 @@ export const FIDGET_PHYSICS = Object.freeze({
 /** Scroll, wheel and drag tuning for the Carousel track and Fidget tile rail. */
 export const SCROLL = Object.freeze({
   carouselArrowStep: 620,
-  carouselWheelFactor: 1.25,
+  carouselWheelFactor: 1.35,
   carouselCardInset: 28,
   fidgetArrowStep: 340,
-  fidgetWheelFactor: 1.1,
+  fidgetWheelFactor: 1.3,
   dragThreshold: 8,
   dragReleaseDelay: 40
 });
 
 /** Selectors whose own vertical scroll wins over the Carousel's wheel-to-horizontal mapping. */
-export const CAROUSEL_INNER_SCROLLERS = '.card-scroll, .proj-grid-scroll, .skills-scroll, .ab-qz-rows, .ab-fw-tiles';
+export const CAROUSEL_INNER_SCROLLERS = '.card-scroll, .proj-grid-scroll, .skills-scroll, .skill-float-inner, .ab-qz-rows, .ab-fw-tiles';
 
 /** Elements that never start a Carousel click-and-drag. */
 export const CAROUSEL_DRAG_IGNORE = 'button, a, .yap-trigger, .skills-orbit-stage';

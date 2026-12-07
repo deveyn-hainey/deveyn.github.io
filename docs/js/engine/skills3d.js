@@ -177,6 +177,9 @@ export class SkillsOrbitStage {
 
     this._onWheel = e => {
       if (e.target.closest('.skill-float-overlay')) return;
+      // On the full Skills page, let normal vertical wheel scroll the page past the orbit;
+      // pinch-to-zoom (ctrlKey/metaKey) still zooms the 3D cloud.
+      if (this.stageEl.classList.contains('full-stage') && !e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       e.stopPropagation();
       this.targetZoom = Math.max(0.72, Math.min(1.48, this.targetZoom - e.deltaY * 0.0009));

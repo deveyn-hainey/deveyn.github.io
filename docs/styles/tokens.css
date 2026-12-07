@@ -86,8 +86,13 @@
   padding: 0;
 }
 
-html, body {
-  height: 100%;
+html {
+  min-height: 100%;
+  background-color: var(--bg);
+}
+
+body {
+  min-height: 100%;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -102,12 +107,16 @@ body.mode-stage {
   overflow: hidden;
   height: 100vh;
   height: 100dvh;
+  overscroll-behavior: none;
 }
 
 body.mode-study {
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow-x: clip;
+  overflow-y: visible;
   height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Architectural graph-paper grid */

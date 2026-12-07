@@ -225,6 +225,10 @@ body.view-carousel .nav-carousel-only { display: inline-flex; }
   visibility: visible;
 }
 
+.carousel-stage:not(.active) * {
+  pointer-events: none !important;
+}
+
 .carousel-track {
   display: flex;
   align-items: stretch;
@@ -232,17 +236,16 @@ body.view-carousel .nav-carousel-only { display: inline-flex; }
   padding: 14px 28px max(24px, calc(16px + env(safe-area-inset-bottom)));
   overflow-x: auto;
   overflow-y: hidden;
-  scroll-behavior: smooth;
-  scroll-snap-type: x proximity;
   width: 100%;
   scrollbar-width: none;
   cursor: grab;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .carousel-track.dragging {
   cursor: grabbing;
-  scroll-behavior: auto;
-  scroll-snap-type: none;
+  user-select: none;
 }
 
 .carousel-track::-webkit-scrollbar { display: none; }
@@ -339,6 +342,9 @@ body.view-carousel .nav-carousel-only { display: inline-flex; }
   padding: 40px 38px 44px;
   scrollbar-width: thin;
   scrollbar-color: rgba(128, 128, 128, 0.25) transparent;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 /* Slide-In Drawers */
@@ -350,11 +356,17 @@ body.view-carousel .nav-carousel-only { display: inline-flex; }
   -webkit-backdrop-filter: blur(4px);
   z-index: 60;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
 }
 
-.drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+.drawer-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.25s ease, visibility 0s;
+}
 
 .drawer {
   position: fixed;
@@ -364,12 +376,22 @@ body.view-carousel .nav-carousel-only { display: inline-flex; }
   border-radius: var(--radius-tab);
   box-shadow: var(--shadow-float);
   overflow: hidden;
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, visibility 0s linear 0.25s;
 }
 
-.drawer.open { opacity: 1; pointer-events: auto; }
+.drawer.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, visibility 0s;
+}
+
+.drawer:not(.open) * {
+  pointer-events: none !important;
+}
 
 .drawer-left {
   left: 22px;

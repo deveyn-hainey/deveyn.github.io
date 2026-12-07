@@ -18,7 +18,7 @@ import { FULL_PAGES, STUDY_HASH_PREFIX, SCROLL } from './config.js';
 import { ALL_PROJECTS, ALL_CASE_STUDIES } from './data/projects.js';
 import { PhysicsPlayground } from './engine/physics.js?v=51';
 import { Hero3DStage, RailFriendsStage } from './engine/hero3d.js?v=51';
-import { SkillsOrbitStage } from './engine/skills3d.js?v=51';
+import { SkillsOrbitStage } from './engine/skills3d.js?v=53';
 import { renderPageHTML, renderCaseStudyHTML, BACK_LABELS, DEFAULT_BACK_LABEL } from './ui/pages.js';
 import { bindActivate, wireZoomCards, wireYapAccordions, wireTocScrollSpy, wireProjectGrid } from './ui/interactions.js';
 

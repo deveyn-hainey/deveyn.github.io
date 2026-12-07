@@ -4,7 +4,7 @@
    engines -> hash routing. Native ES modules, zero build step.
    ========================================================================== */
 
-import { STORAGE_KEYS, THEME, SCROLL, CAROUSEL_INNER_SCROLLERS, CAROUSEL_DRAG_IGNORE } from './config.js';
+import { STORAGE_KEYS, THEME, SCROLL, CAROUSEL_INNER_SCROLLERS, CAROUSEL_DRAG_IGNORE } from './config.js?v=53';
 import { ALL_PROJECTS } from './data/projects.js';
 import { initLightbox, closeShotLightbox, isShotLightboxOpen } from './ui/lightbox.js';
 import { mountUI } from './ui/mount.js';
@@ -26,7 +26,7 @@ import {
   goBack,
   isStudyOpen,
   syncPlaygroundObstacles
-} from './router.js?v=51';
+} from './router.js?v=53';
 
 const carouselTrackEl = document.getElementById('carouselTrack');
 const fidgetTilesEl = document.getElementById('fidgetTiles');
@@ -133,7 +133,10 @@ function wireDynamicInteractions(root) {
 
   // "Explore all projects" rail tile -> Projects window (expandable to full page)
   root.querySelectorAll('[data-open-all-projects]').forEach(el => {
-    bindActivate(el, () => openDrawer('projects'));
+    bindActivate(el, () => {
+      if (draggedCarousel()) return;
+      openDrawer('projects');
+    });
   });
 
   root.querySelectorAll('[data-open-proj-title]').forEach(el => {
@@ -209,14 +212,48 @@ function wireChrome() {
   // Keep physics collisions in sync while the Fidget tile rail scrolls
   fidgetTilesEl.addEventListener('scroll', syncPlaygroundObstacles, { passive: true });
 
-  // Vertical mouse wheel over the Fidget tile rail scrolls it horizontally
-  fidgetTilesEl.addEventListener('wheel', e => {
-    if (state.currentMode !== 'fidget') return;
+  // Mouse wheel / trackpad anywhere on the Fidget stage scrolls the highlighted project rail
+  const fidgetStageEl = document.getElementById('fidgetStage');
+  fidgetStageEl.addEventListener('wheel', e => {
+    if (state.currentMode !== 'fidget' || state.openDrawerId || isStudyOpen()) return;
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
       e.preventDefault();
       fidgetTilesEl.scrollLeft += e.deltaY * SCROLL.fidgetWheelFactor;
+    } else if (!e.target.closest('#fidgetTiles') && Math.abs(e.deltaX) > 0) {
+      e.preventDefault();
+      fidgetTilesEl.scrollLeft += e.deltaX;
     }
   }, { passive: false });
+
+  // Mouse click-and-drag horizontal scroll on the Fidget tile rail (touch uses native momentum)
+  let fidgetDragging = false;
+  let fidgetStartX = 0;
+  let fidgetStartScroll = 0;
+
+  fidgetTilesEl.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    fidgetDragging = true;
+    state.didDragCarousel = false;
+    fidgetStartX = e.clientX;
+    fidgetStartScroll = fidgetTilesEl.scrollLeft;
+    fidgetTilesEl.classList.add('dragging');
+  });
+
+  window.addEventListener('pointermove', e => {
+    if (!fidgetDragging) return;
+    const delta = e.clientX - fidgetStartX;
+    if (Math.abs(delta) > SCROLL.dragThreshold) state.didDragCarousel = true;
+    fidgetTilesEl.scrollLeft = fidgetStartScroll - delta;
+  });
+
+  const endFidgetDrag = () => {
+    if (!fidgetDragging) return;
+    fidgetDragging = false;
+    fidgetTilesEl.classList.remove('dragging');
+    setTimeout(() => { state.didDragCarousel = false; }, SCROLL.dragReleaseDelay);
+  };
+  window.addEventListener('pointerup', endFidgetDrag);
+  window.addEventListener('pointercancel', endFidgetDrag);
 
   // Windows close on backdrop / close buttons
   document.getElementById('drawerBackdrop').addEventListener('click', closeDrawers);
@@ -252,12 +289,13 @@ function wireChrome() {
     carouselTrackEl.scrollLeft += e.deltaY * SCROLL.carouselWheelFactor;
   }, { passive: false });
 
-  // Carousel click-and-drag horizontal scroll (suppresses the click that ends a drag)
+  // Carousel click-and-drag horizontal scroll for mouse only (touch uses native iOS momentum)
   let isDragging = false;
   let dragStartX = 0;
   let dragStartScroll = 0;
 
   carouselTrackEl.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
     if (e.target.closest(CAROUSEL_DRAG_IGNORE)) return;
     isDragging = true;
     state.didDragCarousel = false;
@@ -273,12 +311,14 @@ function wireChrome() {
     carouselTrackEl.scrollLeft = dragStartScroll - delta;
   });
 
-  window.addEventListener('pointerup', () => {
+  const endCarouselDrag = () => {
     if (!isDragging) return;
     isDragging = false;
     carouselTrackEl.classList.remove('dragging');
     setTimeout(() => { state.didDragCarousel = false; }, SCROLL.dragReleaseDelay);
-  });
+  };
+  window.addEventListener('pointerup', endCarouselDrag);
+  window.addEventListener('pointercancel', endCarouselDrag);
 
   carouselTrackEl.addEventListener('scroll', updateCarouselActiveNav, { passive: true });
 }
