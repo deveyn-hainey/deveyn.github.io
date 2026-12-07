@@ -26,7 +26,7 @@ import {
   goBack,
   isStudyOpen,
   syncPlaygroundObstacles
-} from './router.js';
+} from './router.js?v=49';
 
 const carouselTrackEl = document.getElementById('carouselTrack');
 const fidgetTilesEl = document.getElementById('fidgetTiles');
@@ -157,8 +157,8 @@ function wireDynamicInteractions(root) {
       const dest = btn.dataset.profileGo;
       closeDrawers();
       if (dest === 'home') setMode('fidget');
-      else if (state.currentMode === 'carousel') scrollCarouselTo(dest);
-      else openDrawer(dest);
+      else if (isStudyOpen() || state.currentMode !== 'carousel') openDrawer(dest);
+      else scrollCarouselTo(dest);
     });
   });
 
